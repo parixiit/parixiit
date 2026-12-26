@@ -310,12 +310,12 @@ def project_line_md(project):
     name = escape_text(project["name"])
     url = project.get("url") or f"https://github.com/{os.environ.get('GH_LOGIN', 'parixiit')}/{project['name']}"
     language = project.get("language") or ""
-    stars = project.get("stars", 0)
-    desc = escape_text(project.get("description", "")).replace("|", "\\|")
-    lang_cell = f"`{language}`" if language else "—"
-    star_cell = str(stars) if stars else "—"
-    desc_cell = desc if desc else "—"
-    return f"| [**{name}**]({url}) | {desc_cell} | {lang_cell} | {star_cell} |"
+    desc = escape_text(project.get("description", ""))
+    lang_badge = f" `{language}`" if language else ""
+    text = f"- [**{name}**]({url}){lang_badge}  "
+    if desc:
+        text += f"\n  {desc}"
+    return text
 
 
 
@@ -323,10 +323,7 @@ def update_readme_projects(projects, path):
     marker_start = "<!-- PROJECTS LIST START -->"
     marker_end = "<!-- PROJECTS LIST END -->"
     if projects:
-        content = [
-            "| Repo | Description | Lang | Stars |",
-            "| :--- | :--- | :--- | :---: |",
-        ] + [project_line_md(p) for p in projects]
+        content = [project_line_md(p) for p in projects]
     else:
         content = ["- No projects to show."]
     new_block = [marker_start] + content + [marker_end]
