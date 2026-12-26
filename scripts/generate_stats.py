@@ -310,16 +310,10 @@ def project_line_md(project):
     name = escape_text(project["name"])
     url = project.get("url") or f"https://github.com/{os.environ.get('GH_LOGIN', 'parixiit')}/{project['name']}"
     language = project.get("language") or ""
-    stars = project.get("stars", 0)
     desc = escape_text(project.get("description", ""))
-    star_badge = f" &nbsp;**·**&nbsp; **★ {stars}**" if stars else ""
-    lang_badge = f" &nbsp;**·**&nbsp; `{language}`" if language else ""
-    fork_badge = " &nbsp;**·**&nbsp; `fork`" if project.get("is_fork") else ""
-    badge = star_badge + lang_badge + fork_badge
-    text = f"- [**{name}**]({url}){badge}  \n"
-    if desc:
-        text += f"  {desc}"
-    return text
+    lang_badge = f" `{language}`" if language else ""
+    desc_part = f" — {desc}" if desc else ""
+    return f"- [**{name}**]({url}){lang_badge}{desc_part}"
 
 
 
