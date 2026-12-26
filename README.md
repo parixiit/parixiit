@@ -39,15 +39,3 @@
 &nbsp;&nbsp;╰ [A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty](https://github.com/parixiit/monolith-notes)
 
 <!-- PROJECTS LIST END -->
-
-<h3>
-  <img src="./images/hd-stats.svg" width="620">
-</h3>
-
-<div align="center">
-<img src="./images/stats.svg" width="600" alt="Contributions in the last year"/>
-</div>
-
-<div align="center">
-<img src="./images/langs.svg" width="600" alt="Top languages by bytes and by repo"/>
-</div>
