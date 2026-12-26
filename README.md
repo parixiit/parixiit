@@ -1,8 +1,8 @@
 <div align="center">
 
-# [**discord**](https://discord.com/users/689047015665172569) &nbsp;**·**&nbsp;
-# [**telegram**](https://telegram.com/@parixiit) &nbsp;**·**&nbsp;
-# [**twitter**](https://www.x.com/MeParixiit)
+[**discord**](https://discord.com/users/689047015665172569) &nbsp;**·**&nbsp;
+[**telegram**](https://telegram.com/@parixiit) &nbsp;**·**&nbsp;
+[**twitter**](https://www.x.com/MeParixiit)
 
 </div>
 
