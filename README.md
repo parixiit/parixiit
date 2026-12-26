@@ -8,8 +8,8 @@
 
 <br>
 
-> I'm **Parikshit** - student , learner , developer.<br>
-> bringing ideas to life with code and creativity.
+> **Parikshit** — student and developer building across Python, C++, and ML.  
+> Focused on learning deeply, shipping clean code, and turning ideas into working systems.
 
 <br>
 
