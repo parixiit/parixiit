@@ -8,8 +8,7 @@
 
 <br>
 
-> **Parikshit** — student and developer building across Python, C++, and ML.  
-> Focused on learning deeply, shipping clean code, and turning ideas into working systems.
+> **Parikshit** — student building with Python, C++, and ML.
 
 <br>
 
