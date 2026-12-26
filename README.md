@@ -6,16 +6,12 @@
 
 </div>
 
-<h3>
-  <img src="./images/hd-about.svg" width="620">
-</h3>
+## About
 
 > I'm **Parikshit** - student , learner , developer.<br>
 > bringing ideas to life with code and creativity.
 
-<h3>
-  <img src="./images/hd-stack.svg" width="620">
-</h3>
+## Stack
 
 <p align="center">
   <img
@@ -25,9 +21,7 @@
   />
 </p>
 
-<h3>
-  <img src="./images/hd-projects.svg" width="620">
-</h3>
+## Projects
 
 <!-- PROJECTS LIST START -->
 ▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python` · **★ 2**
