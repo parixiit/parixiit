@@ -314,7 +314,7 @@ def project_line_md(project):
     lang_badge = f" `{language}`" if language else ""
     text = f"- [**{name}**]({url}){lang_badge}  "
     if desc:
-        text += f"\n  └─ {desc}"
+        text += f"\n  ↳ {desc}"
     return text
 
 
