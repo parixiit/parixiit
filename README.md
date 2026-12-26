@@ -8,7 +8,9 @@
 
 <br>
 
-> **Parikshit** — student building with Python, C++, and ML.
+> **Parikshit** — student & developer.  
+> Building software with Python, C++, and ML.  
+> Always learning, breaking things, and making them better.
 
 <br>
 
