@@ -220,47 +220,69 @@ def hbar(x, y, w, h, cls="d-f", r=3.0):
 
 
 def draw_stats(s):
-    H      = 188
-    weekly = s["weekly"] or [0]
-    peak   = max(weekly) or 1
+    H = 176
     p = [head(WIDTH, H)]
-    p.append(f'<g opacity="0">{fade(0.10)}'
-             + label(0, 40, s["total"], 32, "e-f", extra=' font-weight="600"')
-             + label(0, 58, "contributions in the last year", 12) + '</g>')
-    for i, (val, lab) in enumerate([
-            (s["active"], "active days"),
-            (s["best_week"], "best week"),
-            (s["stars"], "stargazed")]):
-        # Render number above its label. Rows tightened (24 + i*34) so the
-        # last row ("stargazed", i=2 -> y=92, label at y+16=108) finishes
-        # above the graph's top edge (H-58=130, wipe clip starts 6px above
-        # that at 124) instead of overlapping it.
-        y = 24 + i * 34
-        p.append(f'<g opacity="0">{fade(0.30 + i * 0.12)}'
-                 + label(WIDTH, y, f"{val}", 20, "e-f", "end",
-                         ' font-weight="600"')
-                 + label(WIDTH, y + 16, f"{lab}", 12, "m-f", "end")
+
+    # Top row: 4 crisp metrics with subtle vertical hairlines
+    metrics = [
+        (s["total"], "CONTRIBUTIONS"),
+        (s["active"], "ACTIVE DAYS"),
+        (s["best_week"], "BEST WEEK"),
+        (s["stars"], "STARS"),
+    ]
+    col_w = WIDTH / len(metrics)
+    for i, (val, lab) in enumerate(metrics):
+        cx = i * col_w + col_w / 2
+        if i > 0:
+            x_line = i * col_w
+            p.append(f'<line x1="{x_line:.1f}" y1="14" x2="{x_line:.1f}" y2="54" class="u-s" stroke-width="1"/>')
+        p.append(f'<g opacity="0">{fade(0.08 + i * 0.08)}'
+                 + label(cx, 36, f"{val}", 24, "e-f", "middle", ' font-weight="600"')
+                 + label(cx, 52, lab, 9, "m-f", "middle", ' letter-spacing="1.2"')
                  + '</g>')
 
-    base, top = H - 10, H - 58
-    span = base - top
-    step = WIDTH / max(len(weekly) - 1, 1)
-    pts  = [(i * step, base - (v / peak) * span) for i, v in enumerate(weekly)]
-    clip, cursor = wipe("rs", 0, top - 6, WIDTH, span + 8, 0.50)
-    p.append(clip)
-    p.append('<g clip-path="url(#rs)">')
-    p.append(f'<path d="M{pts[0][0]:.1f} {base:.1f}'
-             + "".join(f'L{x:.1f} {y:.1f}' for x, y in pts)
-             + f'L{pts[-1][0]:.1f} {base:.1f}Z" class="w"/>')
-    p.append(f'<path d="M{pts[0][0]:.1f} {pts[0][1]:.1f}'
-             + "".join(f'L{x:.1f} {y:.1f}' for x, y in pts[1:])
-             + f'" class="d-s" stroke-width="2" stroke-linejoin="round" '
-             f'stroke-linecap="round"/>')
-    p.append("</g>")
-    p.append(cursor)
-    ex, ey = pts[-1]
-    p.append(f'<circle cx="{ex - 2:.1f}" cy="{ey:.1f}" r="4.5" class="e-f r" '
-             f'stroke-width="2" opacity="0">{fade(0.50 + REVEAL, 0.35)}</circle>')
+    # Subtle divider line
+    p.append(f'<line x1="0" y1="68" x2="{WIDTH}" y2="68" class="u-s" stroke-width="1"/>')
+
+    # Bottom section: sleek 53x7 contribution heatmap
+    weeks = s["weeks"] or []
+    n_weeks = max(len(weeks), 1)
+    cell = 9.0
+    gap = 2.6
+    grid_w = n_weeks * cell + (n_weeks - 1) * gap
+    ox = max(0.0, (WIDTH - grid_w) / 2)
+    oy = 84.0
+
+    counts = [d["contributionCount"] for w in weeks for d in w if d["contributionCount"] > 0]
+    peak = max(counts) if counts else 1
+
+    def level_opacity(c):
+        if c <= 0:
+            return 0.14
+        ratio = c / peak
+        if ratio < 0.25:
+            return 0.35
+        if ratio < 0.50:
+            return 0.55
+        if ratio < 0.75:
+            return 0.78
+        return 1.0
+
+    p.append(f'<g opacity="0">{fade(0.32, 0.5)}')
+    for wi, w in enumerate(weeks):
+        x = ox + wi * (cell + gap)
+        for day in w:
+            wd = day.get("weekday", 0)
+            y = oy + wd * (cell + gap)
+            c = day["contributionCount"]
+            op = level_opacity(c)
+            cls = "d-f" if c > 0 else "u-f"
+            p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" '
+                     f'rx="2" class="{cls}" fill-opacity="{op:.2f}"/>')
+    p.append('</g>')
+
+    # Ensure .u-f is styled in both light & dark mode using a tiny inline style
+    p.append('<style>.u-f{fill:#d8dee4}@media(prefers-color-scheme:dark){.u-f{fill:#21262d}}</style>')
     p.append("</svg>")
     return "".join(p)
 
@@ -314,7 +336,7 @@ def project_line_md(project):
     lang_badge = f" `{language}`" if language else ""
     text = f"- [**{name}**]({url}){lang_badge}  "
     if desc:
-        text += f"\n  ↳ {desc}"
+        text += f"\n  ╰ {desc}"
     return text
 
 
