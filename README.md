@@ -6,12 +6,12 @@
 
 </div>
 
-## About
+<h2 align="center">About</h2>
 
 > I'm **Parikshit** - student , learner , developer.<br>
 > bringing ideas to life with code and creativity.
 
-## Stack
+<h2 align="center">Stack</h2>
 
 <p align="center">
   <img
@@ -21,7 +21,7 @@
   />
 </p>
 
-## Projects
+<h2 align="center">Projects</h2>
 
 <!-- PROJECTS LIST START -->
 ▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python` · **★ 2**
