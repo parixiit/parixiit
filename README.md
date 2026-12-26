@@ -30,9 +30,11 @@
 </h3>
 
 <!-- PROJECTS LIST START -->
-- [**parixiit**](https://github.com/parixiit/parixiit) `Python`
-- [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) `C++` — Desktop Telegram client with good customization and Ghost mode.
-- [**monolith-notes**](https://github.com/parixiit/monolith-notes) `Kotlin` — A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty
+| Repo | Description | Lang | Stars |
+| :--- | :--- | :--- | :---: |
+| [**parixiit**](https://github.com/parixiit/parixiit) | — | `Python` | 2 |
+| [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) | Desktop Telegram client with good customization and Ghost mode. | `C++` | — |
+| [**monolith-notes**](https://github.com/parixiit/monolith-notes) | A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty | `Kotlin` | — |
 <!-- PROJECTS LIST END -->
 
 <h3>
