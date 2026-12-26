@@ -30,7 +30,7 @@
 </h3>
 
 <!-- PROJECTS LIST START -->
-▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python`&nbsp;&nbsp;**★ 2**
+▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python` · **★ 2**
 
 ▸ [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) `C++`  
 &nbsp;&nbsp;&nbsp;&nbsp;╰ Desktop Telegram client with good customization and Ghost mode.
