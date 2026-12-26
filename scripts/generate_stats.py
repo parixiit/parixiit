@@ -219,9 +219,38 @@ def hbar(x, y, w, h, cls="d-f", r=3.0):
             f'H{x:.1f}Z" class="{cls}"/>')
 
 
+LANG_COLORS = {
+    "python": "#3572A5",
+    "c++": "#f34b7d",
+    "c": "#555555",
+    "kotlin": "#A97BFF",
+    "java": "#b07219",
+    "javascript": "#f1e05a",
+    "typescript": "#3178c6",
+    "rust": "#dea584",
+    "go": "#00ADD8",
+    "html": "#e34c26",
+    "css": "#563d7c",
+    "shell": "#89e051",
+    "dockerfile": "#384d54",
+    "sql": "#e38c00",
+    "jupyter notebook": "#DA5B0B",
+}
+
+
+def card_bg(w, h):
+    return (
+        '<style>'
+        '.card-bg{fill:#f6f8fa;stroke:#d0d7de}'
+        '@media(prefers-color-scheme:dark){.card-bg{fill:#161b22;stroke:#30363d}}'
+        '</style>'
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" class="card-bg" stroke-width="1"/>'
+    )
+
+
 def draw_stats(s):
-    H = 76
-    p = [head(WIDTH, H)]
+    H = 92
+    p = [head(WIDTH, H), card_bg(WIDTH, H)]
 
     metrics = [
         (s["total"], "CONTRIBUTIONS"),
@@ -234,10 +263,10 @@ def draw_stats(s):
         cx = i * col_w + col_w / 2
         if i > 0:
             x_line = i * col_w
-            p.append(f'<line x1="{x_line:.1f}" y1="16" x2="{x_line:.1f}" y2="58" class="u-s" stroke-width="1"/>')
+            p.append(f'<line x1="{x_line:.1f}" y1="22" x2="{x_line:.1f}" y2="70" class="u-s" stroke-width="1"/>')
         p.append(f'<g opacity="0">{fade(0.08 + i * 0.08)}'
-                 + label(cx, 38, f"{val}", 26, "e-f", "middle", ' font-weight="600"')
-                 + label(cx, 55, lab, 9, "m-f", "middle", ' letter-spacing="1.4"')
+                 + label(cx, 44, f"{val}", 28, "e-f", "middle", ' font-weight="600"')
+                 + label(cx, 64, lab, 9, "m-f", "middle", ' letter-spacing="1.6"')
                  + '</g>')
 
     p.append("</svg>")
@@ -246,42 +275,41 @@ def draw_stats(s):
 
 def draw_langs(s):
     data = s["by_size"][:5]
-    H = 64
-    p = [head(WIDTH, H)]
+    H = 82
+    p = [head(WIDTH, H), card_bg(WIDTH, H)]
     if not data:
         p.append("</svg>")
         return "".join(p)
 
+    pad_x = 24
+    inner_w = WIDTH - pad_x * 2
     total = sum(v for _, v in data) or 1
-    bar_h = 8
-    bar_y = 14
-    gap = 3
-    usable_w = WIDTH - gap * (len(data) - 1)
-
-    # Monochrome/muted tonal opacities matching light & dark theme
-    opacities = [0.95, 0.72, 0.52, 0.36, 0.24]
+    bar_h = 10
+    bar_y = 22
+    gap = 4
+    usable_w = inner_w - gap * (len(data) - 1)
 
     p.append(f'<g opacity="0">{fade(0.18, 0.45)}')
-    x = 0.0
+    x = pad_x
     for i, (name, val) in enumerate(data):
-        w = max(6.0, usable_w * (val / total))
-        op = opacities[i % len(opacities)]
+        color = LANG_COLORS.get(name.lower(), "#8b949e")
+        w = max(8.0, usable_w * (val / total))
         p.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w:.1f}" height="{bar_h}" '
-                 f'rx="3" class="e-f" fill-opacity="{op:.2f}"/>')
+                 f'rx="5" fill="{color}"/>')
         x += w + gap
     p.append('</g>')
 
-    # Clean single-row legend underneath
     n = len(data)
-    col_w = WIDTH / n
+    col_w = inner_w / n
     for i, (name, val) in enumerate(data):
+        color = LANG_COLORS.get(name.lower(), "#8b949e")
         pct = f"{val / total * 100:.0f}%"
-        op = opacities[i % len(opacities)]
-        lx = i * col_w
+        lx = pad_x + i * col_w
+        short = name.lower()[:12]
         p.append(f'<g opacity="0">{fade(0.28 + i * 0.06)}'
-                 + f'<circle cx="{lx + 4:.1f}" cy="44" r="3.5" class="e-f" fill-opacity="{op:.2f}"/>'
-                 + label(lx + 13, 48, name.lower()[:12], 11, "e-f")
-                 + label(lx + 13 + len(name.lower()[:12]) * 7.2 + 6, 48, pct, 11, "m-f")
+                 + f'<circle cx="{lx + 4:.1f}" cy="54" r="4" fill="{color}"/>'
+                 + label(lx + 14, 58, short, 11, "e-f")
+                 + label(lx + 14 + len(short) * 7.2 + 6, 58, pct, 11, "m-f")
                  + '</g>')
 
     p.append("</svg>")
