@@ -19,7 +19,8 @@
 
 <p align="center">
   <img
-    src="https://go-skill-icons.vercel.app/api/icons?i=python,cpp,tensorflow,pytorch,scikitlearn,docker,fastapi,postgresql,aws&theme=dark"
+    src="https://skillicons.dev/icons?i=python,cpp,tensorflow,pytorch,scikitlearn,docker,fastapi,postgres,aws&theme=dark"
+    alt="Skills: Python, C++, TensorFlow, PyTorch, scikit-learn, Docker, FastAPI, PostgreSQL, AWS"
     width="400"
   />
 </p>

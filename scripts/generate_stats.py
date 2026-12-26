@@ -18,13 +18,15 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
         weeks { contributionDays { contributionCount date weekday } }
       }
     }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false,
-                 privacy: PUBLIC, orderBy: {field: STARGAZERS, direction: DESC}) {
+    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC,
+                 orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
         name
         description
         url
         stargazerCount
+        isFork
+        pushedAt
         primaryLanguage { name }
         languages(first: 12, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
@@ -123,16 +125,22 @@ def fit_text(text, max_chars=88):
     return text[:max_chars - 1].rstrip() + "…"
 
 
-def top_projects(repos, limit=5):
-    starred = [node for node in repos if node.get("stargazerCount", 0) > 0]
+def top_projects(repos, limit=6):
+    # Prioritize own repos and stars, then most recently pushed so new repos always show.
+    ordered = sorted(
+        repos,
+        key=lambda n: (not n.get("isFork", False), n.get("stargazerCount", 0), n.get("pushedAt") or ""),
+        reverse=True,
+    )
     projects = []
-    for node in starred[:limit]:
+    for node in ordered[:limit]:
         desc = (node.get("description") or "").replace("\n", " ").strip()
         language = (node.get("primaryLanguage") or {}).get("name") or ""
         projects.append({
             "name": node["name"],
             "url": node.get("url") or "",
             "stars": node.get("stargazerCount", 0),
+            "is_fork": node.get("isFork", False),
             "language": language,
             "description": desc,
         })
@@ -145,8 +153,9 @@ def summarise(user):
     days  = [d for w in weeks for d in w]
     weekly = [sum(d["contributionCount"] for d in w) for w in weeks]
     repos = user["repositories"]["nodes"]
-    by_size, by_repo = languages(repos)
-    stars = sum(node.get("stargazerCount", 0) for node in repos)
+    own_repos = [r for r in repos if not r.get("isFork", False)]
+    by_size, by_repo = languages(own_repos)
+    stars = sum(node.get("stargazerCount", 0) for node in own_repos)
     return dict(
         total=cal["totalContributions"],
         active=sum(1 for d in days if d["contributionCount"] > 0),
@@ -299,13 +308,14 @@ def draw_projects(projects):
 
 def project_line_md(project):
     name = escape_text(project["name"])
-    url = project.get("url") or f"https://github.com/{os.environ.get('GH_LOGIN', 'itsfizys')}/{project['name']}"
+    url = project.get("url") or f"https://github.com/{os.environ.get('GH_LOGIN', 'parixiit')}/{project['name']}"
     language = project.get("language") or ""
     stars = project.get("stars", 0)
     desc = escape_text(project.get("description", ""))
     star_badge = f" &nbsp;**·**&nbsp; **★ {stars}**" if stars else ""
     lang_badge = f" &nbsp;**·**&nbsp; `{language}`" if language else ""
-    badge = star_badge + lang_badge
+    fork_badge = " &nbsp;**·**&nbsp; `fork`" if project.get("is_fork") else ""
+    badge = star_badge + lang_badge + fork_badge
     text = f"- [**{name}**]({url}){badge}  \n"
     if desc:
         text += f"  {desc}"
@@ -383,7 +393,7 @@ def main():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("GITHUB_TOKEN is not set")
-    login   = os.environ.get("GH_LOGIN", "itsfizys")
+    login   = os.environ.get("GH_LOGIN", "parixiit")
     out_dir = os.environ.get("OUT_DIR", ".")
 
     s = summarise(fetch(login, token))
