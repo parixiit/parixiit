@@ -6,12 +6,12 @@
 
 </div>
 
-<h2 align="center">About</h2>
+<br>
 
 > I'm **Parikshit** - student , learner , developer.<br>
 > bringing ideas to life with code and creativity.
 
-<h2 align="center">Stack</h2>
+<br>
 
 <p align="center">
   <img
@@ -20,17 +20,3 @@
     width="400"
   />
 </p>
-
-<h2 align="center">Projects</h2>
-
-<!-- PROJECTS LIST START -->
-▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python` · **★ 2**
-
-▸ [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) `C++`  
-&nbsp;&nbsp;&nbsp;&nbsp;╰ Desktop Telegram client with good customization and Ghost mode.
-
-▸ [**monolith-notes**](https://github.com/parixiit/monolith-notes) `Kotlin`  
-&nbsp;&nbsp;&nbsp;&nbsp;╰ A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty
-
-<!-- PROJECTS LIST END -->
-
