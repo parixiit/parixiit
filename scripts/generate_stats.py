@@ -220,10 +220,9 @@ def hbar(x, y, w, h, cls="d-f", r=3.0):
 
 
 def draw_stats(s):
-    H = 176
+    H = 76
     p = [head(WIDTH, H)]
 
-    # Top row: 4 crisp metrics with subtle vertical hairlines
     metrics = [
         (s["total"], "CONTRIBUTIONS"),
         (s["active"], "ACTIVE DAYS"),
@@ -235,90 +234,56 @@ def draw_stats(s):
         cx = i * col_w + col_w / 2
         if i > 0:
             x_line = i * col_w
-            p.append(f'<line x1="{x_line:.1f}" y1="14" x2="{x_line:.1f}" y2="54" class="u-s" stroke-width="1"/>')
+            p.append(f'<line x1="{x_line:.1f}" y1="16" x2="{x_line:.1f}" y2="58" class="u-s" stroke-width="1"/>')
         p.append(f'<g opacity="0">{fade(0.08 + i * 0.08)}'
-                 + label(cx, 36, f"{val}", 24, "e-f", "middle", ' font-weight="600"')
-                 + label(cx, 52, lab, 9, "m-f", "middle", ' letter-spacing="1.2"')
+                 + label(cx, 38, f"{val}", 26, "e-f", "middle", ' font-weight="600"')
+                 + label(cx, 55, lab, 9, "m-f", "middle", ' letter-spacing="1.4"')
                  + '</g>')
 
-    # Subtle divider line
-    p.append(f'<line x1="0" y1="68" x2="{WIDTH}" y2="68" class="u-s" stroke-width="1"/>')
-
-    # Bottom section: sleek 53x7 contribution heatmap
-    weeks = s["weeks"] or []
-    n_weeks = max(len(weeks), 1)
-    cell = 9.0
-    gap = 2.6
-    grid_w = n_weeks * cell + (n_weeks - 1) * gap
-    ox = max(0.0, (WIDTH - grid_w) / 2)
-    oy = 84.0
-
-    counts = [d["contributionCount"] for w in weeks for d in w if d["contributionCount"] > 0]
-    peak = max(counts) if counts else 1
-
-    def level_opacity(c):
-        if c <= 0:
-            return 0.14
-        ratio = c / peak
-        if ratio < 0.25:
-            return 0.35
-        if ratio < 0.50:
-            return 0.55
-        if ratio < 0.75:
-            return 0.78
-        return 1.0
-
-    p.append(f'<g opacity="0">{fade(0.32, 0.5)}')
-    for wi, w in enumerate(weeks):
-        x = ox + wi * (cell + gap)
-        for day in w:
-            wd = day.get("weekday", 0)
-            y = oy + wd * (cell + gap)
-            c = day["contributionCount"]
-            op = level_opacity(c)
-            cls = "d-f" if c > 0 else "u-f"
-            p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" '
-                     f'rx="2" class="{cls}" fill-opacity="{op:.2f}"/>')
-    p.append('</g>')
-
-    # Ensure .u-f is styled in both light & dark mode using a tiny inline style
-    p.append('<style>.u-f{fill:#d8dee4}@media(prefers-color-scheme:dark){.u-f{fill:#21262d}}</style>')
     p.append("</svg>")
     return "".join(p)
 
 
 def draw_langs(s):
-    rows  = max(len(s["by_size"]), len(s["by_repo"]), 1)
-    H     = 26 + rows * 22 + 6
-    colw  = (WIDTH - LEFT - 30) / 2
-    name_w, bar_max = 82, colw - 82 - 44
+    data = s["by_size"][:5]
+    H = 64
+    p = [head(WIDTH, H)]
+    if not data:
+        p.append("</svg>")
+        return "".join(p)
 
-    p      = [head(WIDTH, H)]
-    groups = [(LEFT, "by bytes", s["by_size"], True),
-              (LEFT + colw + 30, "by repos", s["by_repo"], False)]
-    for gi, (gx, title, data, as_pct) in enumerate(groups):
-        p.append(f'<g opacity="0">{fade(0.10 + gi * 0.10)}'
-                 + label(gx, 12, title.upper(), 9, "m-f",
-                         extra=' letter-spacing="1.3"') + '</g>')
-        if not data:
-            continue
-        top   = max(v for _, v in data) or 1
-        total = sum(v for _, v in data) or 1
-        cid   = f"rl{gi}"
-        clip, cursor = wipe(cid, gx + name_w, 20, bar_max, rows * 22,
-                            0.34 + gi * 0.12, 0.95)
-        p.append(clip)
-        for ri, (name, val) in enumerate(data):
-            y     = 26 + ri * 22
-            shown = (f"{val / total * 100:.0f}%" if as_pct else f"{val}")
-            p.append(f'<g opacity="0">{fade(0.24 + gi * 0.10 + ri * 0.05)}'
-                     + label(gx, y + 8, name.lower()[:11], 11, "e-f")
-                     + label(gx + colw - 6, y + 8, shown, 11, "m-f", "end")
-                     + '</g>')
-            p.append(f'<g clip-path="url(#{cid})">'
-                     + hbar(gx + name_w, y, bar_max * val / top, 7)
-                     + '</g>')
-        p.append(cursor)
+    total = sum(v for _, v in data) or 1
+    bar_h = 8
+    bar_y = 14
+    gap = 3
+    usable_w = WIDTH - gap * (len(data) - 1)
+
+    # Monochrome/muted tonal opacities matching light & dark theme
+    opacities = [0.95, 0.72, 0.52, 0.36, 0.24]
+
+    p.append(f'<g opacity="0">{fade(0.18, 0.45)}')
+    x = 0.0
+    for i, (name, val) in enumerate(data):
+        w = max(6.0, usable_w * (val / total))
+        op = opacities[i % len(opacities)]
+        p.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w:.1f}" height="{bar_h}" '
+                 f'rx="3" class="e-f" fill-opacity="{op:.2f}"/>')
+        x += w + gap
+    p.append('</g>')
+
+    # Clean single-row legend underneath
+    n = len(data)
+    col_w = WIDTH / n
+    for i, (name, val) in enumerate(data):
+        pct = f"{val / total * 100:.0f}%"
+        op = opacities[i % len(opacities)]
+        lx = i * col_w
+        p.append(f'<g opacity="0">{fade(0.28 + i * 0.06)}'
+                 + f'<circle cx="{lx + 4:.1f}" cy="44" r="3.5" class="e-f" fill-opacity="{op:.2f}"/>'
+                 + label(lx + 13, 48, name.lower()[:12], 11, "e-f")
+                 + label(lx + 13 + len(name.lower()[:12]) * 7.2 + 6, 48, pct, 11, "m-f")
+                 + '</g>')
+
     p.append("</svg>")
     return "".join(p)
 
