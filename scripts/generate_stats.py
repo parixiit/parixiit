@@ -325,11 +325,13 @@ def project_line_md(project):
     name = escape_text(project["name"])
     url = project.get("url") or f"https://github.com/{os.environ.get('GH_LOGIN', 'parixiit')}/{project['name']}"
     language = project.get("language") or ""
+    stars = project.get("stars", 0)
     desc = escape_text(project.get("description", ""))
     lang_badge = f" `{language}`" if language else ""
-    text = f"▸ [**{name}**]({url}){lang_badge}"
+    star_badge = f" ★ {stars}" if stars else ""
+    text = f"▸ [**{name}**]({url}){lang_badge}{star_badge}"
     if desc:
-        text += f"  \n&nbsp;&nbsp;[╰]({url}) {desc}"
+        text += f"  \n&nbsp;&nbsp;╰ {desc}"
     return text + "\n"
 
 
