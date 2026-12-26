@@ -9,8 +9,7 @@
 <br>
 
 > **Parikshit** — student & developer.  
-> Building software with Python, C++, and ML.  
-> Always learning, breaking things, and making them better.
+> Building software with Python, C++, and ML.
 
 <br>
 
