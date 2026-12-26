@@ -30,11 +30,14 @@
 </h3>
 
 <!-- PROJECTS LIST START -->
-- [**parixiit**](https://github.com/parixiit/parixiit) `Python`  
-- [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) `C++`  
-  ╰ Desktop Telegram client with good customization and Ghost mode.
-- [**monolith-notes**](https://github.com/parixiit/monolith-notes) `Kotlin`  
-  ╰ A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty
+▸ [**parixiit**](https://github.com/parixiit/parixiit) `Python`
+
+▸ [**AyuGramDesktop**](https://github.com/parixiit/AyuGramDesktop) `C++`  
+&nbsp;&nbsp;╰ [Desktop Telegram client with good customization and Ghost mode.](https://github.com/parixiit/AyuGramDesktop)
+
+▸ [**monolith-notes**](https://github.com/parixiit/monolith-notes) `Kotlin`  
+&nbsp;&nbsp;╰ [A Tactile, Distraction-Free Markdown Journal for Android with Pure Local-First File Sovereignty](https://github.com/parixiit/monolith-notes)
+
 <!-- PROJECTS LIST END -->
 
 <h3>
